@@ -93,7 +93,8 @@ async def test_current_about_export_and_true_backend_inventory_pair(hass,grouped
     v=status['versions']
     assert v['host']=='0.12.1' and v['api_code']==v['api_package']=='0.6.1'
     assert v['audio_code']==v['audio_package']=='0.2.0'
-    assert v['home_assistant']=='2026.11.3' and v['expected_ui']=='b3ed68a8f5f5fe3ca616031c96a6aa7d7f9019491b5a421780b8d88a2c0e7340'
+    from homeassistant.const import __version__ as ha_version
+    assert v['home_assistant']==ha_version and v['expected_ui']=='b3ed68a8f5f5fe3ca616031c96a6aa7d7f9019491b5a421780b8d88a2c0e7340'
     assert status['coverage']['record_count']==1 and collector.enabled is False
     def snapshot(scenario):
         states={s.entity_id:{**s.as_dict(),'attributes':dict(s.attributes)} for s in hass.states.async_all('media_player')}
